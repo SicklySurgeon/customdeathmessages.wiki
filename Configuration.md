@@ -164,7 +164,7 @@ A configured world uses this single message for every death, before groups, caus
 | `use-permission-based-messages` | `true` | Select the `vip` / `admin` message groups by permission. When `false`, everyone uses `default` |
 | `legacy-color-support` | `false` | If `true`, hex codes are removed instead of converted. Only for Minecraft 1.15 or older |
 
-Group permissions are `cdm.message.vip` and `cdm.message.admin` (admin takes precedence). Because this build targets 1.21+, leave `legacy-color-support` at `false` to render hex colors.
+Group permissions are `cdm.message.vip` and `cdm.message.admin` (admin takes precedence). On the modern build leave `legacy-color-support` at `false` to render hex colors. On the legacy build it only matters for servers older than 1.16: hex colors are then approximated with the closest legacy color, or removed entirely when this option is `true`.
 
 ## Default file
 

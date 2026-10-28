@@ -2,11 +2,22 @@
 
 ## The plugin does not load on 1.21.x: "Unsupported API version 26.3"
 
-Version 1.6 declared `api-version: '26.3'`, which is a minimum, so 1.21.x servers rejected it. Use **1.6.1**, which declares `api-version: '1.21'`.
+Version 1.6 declared `api-version: '26.3'`, which is a minimum, so 1.21.x servers rejected it. Versions 1.6.1 and 1.7.0 declare `api-version: '1.21'`. On 1.7.0 make sure you installed the **modern** build.
 
 ## The plugin does not load on 1.20.x or older
 
-That is expected. This build declares `api-version: '1.21'`, and older servers reject it. A separate legacy build for **1.16.5–1.20.x** is planned. Keep using an older release on those versions for now.
+You are using the modern build. It declares `api-version: '1.21'`, and older servers reject it. Download `customdeathmessages-1.7.0-legacy.jar` instead; it declares no `api-version` and runs on Java 8+.
+
+If the legacy build still fails, check the Java version: 1.16.5 and older need Java 8 – 17, and 1.20.x needs Java 17 – 21.
+
+## Which JAR should I install?
+
+| Server | JAR |
+|---|---|
+| 1.21 – 26.3 | `customdeathmessages-1.7.0-modern.jar` |
+| 1.8 – 1.20.x | `customdeathmessages-1.7.0-legacy.jar` |
+
+Install only one of them.
 
 ## Hex colors appear as raw text
 
@@ -14,7 +25,7 @@ Check these points:
 
 1. `legacy-color-support: false` in `config.yml`.
 2. Correct syntax: `&#FF5555` or `<#FF5555>`.
-3. The client supports hex colors (1.16+; every Minecraft version supported by this build does).
+3. The client supports hex colors (1.16+). On older clients the legacy build approximates the color with the closest legacy color.
 4. Run `/cdm reload` after editing.
 
 Inside `messages.yml`, YAML may need quotes around strings starting with special characters:
@@ -67,6 +78,18 @@ No message matched for that world, group and cause, so the plugin used `&c{victi
 The configured name does not exist on the server. Run `/cdm config validate`, use a valid value, and reload. Invalid values fall back to the defaults (`entity.player.death` and `EXPLOSION`).
 
 Sounds accept `entity.player.death` or `ENTITY_PLAYER_DEATH`. Particles use names such as `EXPLOSION`, `EXPLOSION_EMITTER` or `CLOUD`.
+
+Names changed across Minecraft versions. The plugin translates the common renames automatically in both directions:
+
+| Modern name | Older name |
+|---|---|
+| `ENTITY_LIGHTNING_BOLT_THUNDER` | `ENTITY_LIGHTNING_THUNDER` (1.9 – 1.12), `AMBIENCE_THUNDER` (1.8) |
+| `EXPLOSION` | `EXPLOSION_LARGE` (1.9 – 1.16) |
+| `EXPLOSION_EMITTER` | `EXPLOSION_HUGE` (1.9 – 1.16) |
+| `SMOKE` | `SMOKE_NORMAL` |
+| `LARGE_SMOKE` | `SMOKE_LARGE` |
+
+On 1.8, particles that have no `Particle` enum are sent through the legacy `Effect` API. `cdmconfig validate` reports anything that could not be resolved on the running version.
 
 ## Where are the configuration files?
 

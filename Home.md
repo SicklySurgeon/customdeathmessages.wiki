@@ -8,8 +8,8 @@ Custom, cinematic death messages for **Spigot, Paper and Purpur** servers runnin
 
 | Build | Minecraft | Java | JAR |
 |---|---|---|---|
-| **Modern** | 1.21 – 26.3 | 21+ | `customdeathmessages-1.7.0-modern.jar` |
-| **Legacy** | 1.8 – 1.20.x | 8+ | `customdeathmessages-1.7.0-legacy.jar` |
+| **Modern** | 1.21 – 26.3 | 21+ | `customdeathmessages-1.8.0-beta.1-modern.jar` |
+| **Legacy** | 1.8 – 1.20.x | 8+ | `customdeathmessages-1.8.0-beta.1-legacy.jar` |
 
 Both builds share the same configuration files, commands, placeholders and features. Pick the one that matches your server; never install both at the same time.
 
@@ -18,6 +18,7 @@ Both builds share the same configuration files, commands, placeholders and featu
 | Feature | What it does |
 |---|---|
 | Per-cause messages | Different text for falling, fire, PvP, projectiles, drowning and every Bukkit damage cause |
+| Cross-world messages (beta) | Optional `message-to-all-worlds` sends a death message to every player on the server, across all worlds |
 | Groups | Built-in `default`, `vip` and `admin` groups selected by permission |
 | Per-world overrides | A world can use its own message |
 | Hex colors | `&#RRGGBB` and `<#RRGGBB` (approximated with legacy colors below 1.16) |

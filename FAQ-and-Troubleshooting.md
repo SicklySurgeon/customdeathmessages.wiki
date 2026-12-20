@@ -2,11 +2,11 @@
 
 ## The plugin does not load on 1.21.x: "Unsupported API version 26.3"
 
-Version 1.6 declared `api-version: '26.3'`, which is a minimum, so 1.21.x servers rejected it. Versions 1.6.1 and 1.7.0 declare `api-version: '1.21'`. On 1.7.0 make sure you installed the **modern** build.
+Version 1.6 declared `api-version: '26.3'`, which is a minimum, so 1.21.x servers rejected it. Versions 1.6.1, 1.7.0 and 1.8.0-beta.1 declare `api-version: '1.21'`. On 1.7.0 or 1.8.0-beta.1 make sure you installed the **modern** build.
 
 ## The plugin does not load on 1.20.x or older
 
-You are using the modern build. It declares `api-version: '1.21'`, and older servers reject it. Download `customdeathmessages-1.7.0-legacy.jar` instead; it declares no `api-version` and runs on Java 8+.
+You are using the modern build. It declares `api-version: '1.21'`, and older servers reject it. Download `customdeathmessages-1.8.0-beta.1-legacy.jar` instead; it declares no `api-version` and runs on Java 8+.
 
 If the legacy build still fails, check the Java version: 1.16.5 and older need Java 8 – 17, and 1.20.x needs Java 17 – 21.
 
@@ -14,8 +14,8 @@ If the legacy build still fails, check the Java version: 1.16.5 and older need J
 
 | Server | JAR |
 |---|---|
-| 1.21 – 26.3 | `customdeathmessages-1.7.0-modern.jar` |
-| 1.8 – 1.20.x | `customdeathmessages-1.7.0-legacy.jar` |
+| 1.21 – 26.3 | `customdeathmessages-1.8.0-beta.1-modern.jar` |
+| 1.8 – 1.20.x | `customdeathmessages-1.8.0-beta.1-legacy.jar` |
 
 Install only one of them.
 
@@ -122,10 +122,25 @@ The command prints a summary with the final message, broadcast mode, sound, part
 ```yaml
 message-to-victim: true
 message-to-world: false
+message-to-all-worlds: false
 message-to-radius: 0
 ```
 
 The victim still sees the message; nobody else does.
+
+## How do I send death messages across worlds?
+
+Set `message-to-all-worlds: true` in `config.yml` and run `/cdm reload`:
+
+```yaml
+message-to-all-worlds: true
+```
+
+A death in the Nether (or any other world) is then shown to every online player, including players in the Overworld and the End. `message-to-all-worlds` takes priority over `message-to-world` and `message-to-radius`. Keep `message-to-victim: true` if the player who died should also see their own message. This option is available starting with the 1.8.0-beta.1 beta build.
+
+## Why is `message-to-all-worlds` missing from my config.yml?
+
+Configuration files are never overwritten by updates. Add the line manually under `# Message targeting` and run `/cdm reload`. A fresh install or deleting `plugins/CustomDeathMessages/` regenerates the default file with the new option.
 
 ## Update notifications
 

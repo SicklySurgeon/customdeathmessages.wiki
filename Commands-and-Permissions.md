@@ -63,7 +63,7 @@ Examples:
 ```text
 /cdm broadcast sound RADIUS 30 entity.player.death
 /cdm broadcast particle GLOBAL EXPLOSION
-/cdm broadcast message RADIUS 50 ¡Buenas noches!
+/cdm broadcast message RADIUS 50 Hello everyone!
 ```
 
 ## Permissions

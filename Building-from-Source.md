@@ -21,8 +21,8 @@ mvn -Plegacy clean package   # legacy build
 The ready-to-install JARs are written to:
 
 ```text
-target/customdeathmessages-1.7.0-modern.jar
-target/customdeathmessages-1.7.0-legacy.jar
+target/customdeathmessages-1.8.0-beta.1-modern.jar
+target/customdeathmessages-1.8.0-beta.1-legacy.jar
 ```
 
 The first build downloads the Spigot API and its dependencies from the Spigot snapshot repository, so an internet connection is required.

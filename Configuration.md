@@ -19,10 +19,28 @@ The file is created on first start at `plugins/CustomDeathMessages/config.yml`. 
 | Key | Default | Description |
 |---|---|---|
 | `message-to-victim` | `true` | Send the message to the player who died |
-| `message-to-world` | `true` | Send it to every player in the same world |
-| `message-to-radius` | `0` | If greater than `0`, send only to players within this many blocks. **Overrides `message-to-world`** |
+| `message-to-world` | `true` | Send it to every player in the victim's world |
+| `message-to-all-worlds` | `false` | Send it to every online player across all worlds. **Takes priority over `message-to-world` and `message-to-radius`** |
+| `message-to-radius` | `0` | If greater than `0`, send only to players within this many blocks in the victim's world. **Overrides `message-to-world`** |
 
-If `message-to-radius` is `0` and `message-to-world` is `false`, only the victim receives the message (when `message-to-victim` is `true`).
+Priority for other recipients: `message-to-all-worlds` > `message-to-radius` > `message-to-world`. The victim is always handled separately by `message-to-victim`.
+
+If every option for other recipients is disabled (`message-to-all-worlds: false`, `message-to-radius: 0` and `message-to-world: false`), only the victim receives the message (when `message-to-victim` is `true`).
+
+### Cross-world death messages
+
+The default configuration keeps death messages in the victim's world. To broadcast them to every player on the server, regardless of whether they are in the Overworld, the Nether, the End or a custom world:
+
+```yaml
+message-to-victim: true
+message-to-world: true
+message-to-all-worlds: true
+message-to-radius: 0
+```
+
+When `message-to-all-worlds` is `true`, a death in the Nether reaches players in the Overworld, the End and every other loaded world. `message-to-world` and `message-to-radius` are then ignored for other recipients. Set `message-to-victim: false` if the player who died should not see their own message.
+
+The option also applies to `/cdm test <cause> broadcast` and is shown by `/cdm broadcast modes` and `/cdm config validate`.
 
 ## Sounds
 

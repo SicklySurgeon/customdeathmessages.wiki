@@ -15,8 +15,8 @@ Optional on both builds: PlaceholderAPI, Vault (+ an economy plugin) and Essenti
 
 | Your server | Download |
 |---|---|
-| 1.21, 1.21.x, 26.x | `customdeathmessages-1.7.0-modern.jar` |
-| 1.8 – 1.20.x | `customdeathmessages-1.7.0-legacy.jar` |
+| 1.21, 1.21.x, 26.x | `customdeathmessages-1.8.0-beta.1-modern.jar` |
+| 1.8 – 1.20.x | `customdeathmessages-1.8.0-beta.1-legacy.jar` |
 
 The modern build declares `api-version: '1.21'`, which is a **minimum**: older servers reject it. The legacy build declares no `api-version` and compiles for Java 8, so it loads on every version from 1.8 to 1.20.x.
 
@@ -32,9 +32,9 @@ Do not install both JARs at the same time; the commands would conflict.
 6. Check the console. You should see lines like these:
 
 ```text
-[CustomDeathMessages] Loading server plugin CustomDeathMessages v1.7.0
-[CustomDeathMessages] Enabling CustomDeathMessages v1.7.0
-[CustomDeathMessages] ✓ Plugin initialized successfully
+[CustomDeathMessages] Loading server plugin CustomDeathMessages v1.8.0-beta.1
+[CustomDeathMessages] Enabling CustomDeathMessages v1.8.0-beta.1
+[CustomDeathMessages] Plugin initialized successfully
 ```
 
 7. On first start the plugin creates:
@@ -61,6 +61,18 @@ Existing configuration files are **never overwritten**. New versions may add key
 1.7.0 is a drop-in replacement on Minecraft 1.21+. No configuration keys changed. Replace `customdeathmessages-1.6.1.jar` with `customdeathmessages-1.7.0-modern.jar`.
 
 On Minecraft 1.20.x and older, switch to `customdeathmessages-1.7.0-legacy.jar`; that is the first release that loads there.
+
+### Updating to 1.8.0-beta.1
+
+1.8.0-beta.1 is available as a beta for both builds. Existing configuration files are preserved. To use the new cross-world death messages, add this line under `# Message targeting` in `config.yml` and run `/cdm reload`:
+
+```yaml
+message-to-all-worlds: true
+```
+
+Leave it as `false` (or omit it) to keep the previous behavior, where other recipients are limited by `message-to-world` and `message-to-radius`.
+
+The embedded default `config.yml` and `messages.yml` in 1.8.0-beta.1 are English only and contain no emojis. Existing generated files keep their old comments and messages until you edit or regenerate them. Delete `plugins/CustomDeathMessages/` before starting the server if you want fresh copies, but back up any customized messages first.
 
 ## Optional integrations
 
